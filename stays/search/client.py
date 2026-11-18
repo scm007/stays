@@ -108,8 +108,13 @@ class Client:
         logger.info("starting post_rpc id=%s with rate_limit=%d/s", rpc_id, _CALLS_PER_PERIOD)
         body = self._build_body(rpc_id, inner_payload)
         try:
+            # `rpcids` in the query string, as every browser request carries. Without it Google answered part of the
+            # requests with its "unusual traffic" page (HTTP 429): measured 2026-11-18 on one connection, 29 of 55
+            # accepted without it, 37 of 37 with it, and a 150-request search went from never finishing to no
+            # rejections.
             resp = self._session.post(
                 self.ENDPOINT,
+                params={"rpcids": rpc_id},
                 data=body,
                 timeout=self._timeout,
                 impersonate=self._impersonate,

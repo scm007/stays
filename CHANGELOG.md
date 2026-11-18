@@ -13,6 +13,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Send `rpcids` in the query string of every request, as a browser does. From about mid-November 2026 Google answered part of the requests without it with its "unusual traffic" page (HTTP 429), so searches crawled through retries and failed.
 - Preserve unmapped response amenity codes instead of reusing request-filter IDs, which incorrectly produced beach, bar and other facility labels.
 - Retain unmapped nearby travel codes and all observed travel options. Parse complete hour/minute durations, preserve source labels, and keep duration and distance fields separate.
 

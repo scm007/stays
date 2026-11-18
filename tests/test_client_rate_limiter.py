@@ -194,3 +194,13 @@ def test_client_uses_impersonate_kwarg():
         client.post_rpc(RPC_ID, [])
     _, kwargs = post_mock.call_args
     assert kwargs.get("impersonate") == "chrome"
+
+
+def test_client_sends_rpcids_in_the_query_string():
+    """Google rejects part of the requests that lack `rpcids` (HTTP 429 "unusual traffic", seen 2026-11-18)."""
+    _reset_rate_limit_state_for_tests()
+    client = Client()
+    with patch.object(client._session, "post", return_value=_fake_response()) as post_mock:
+        client.post_rpc(RPC_ID, [])
+    _, kwargs = post_mock.call_args
+    assert kwargs.get("params") == {"rpcids": RPC_ID}
