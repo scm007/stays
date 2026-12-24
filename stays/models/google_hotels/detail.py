@@ -23,7 +23,14 @@ class RatePlan(BaseModel):
     provider: str = Field(..., description='e.g. "Booking.com", "Hotels.com", "Expedia", "Direct (Marriott)"')
     price: int | float = Field(ge=0, allow_inf_nan=False)
     price_exact: Decimal | None = Field(None, ge=0, allow_inf_nan=False)
-    total_price: Decimal | None = Field(None, ge=0, allow_inf_nan=False)
+    total_price: Decimal | None = Field(None, ge=0, allow_inf_nan=False, description="The stay, before taxes and fees.")
+    total_with_taxes: Decimal | None = Field(
+        None,
+        ge=0,
+        allow_inf_nan=False,
+        description="The stay with taxes and fees: the second amount of the pair Google gives for a rate. "
+        "Null when Google gives none.",
+    )
     price_basis: Literal["per_night", "total_stay", "unknown"] = "unknown"
     currency: str | None
     currency_source: Literal["observed", "requested", "unknown"] = "unknown"

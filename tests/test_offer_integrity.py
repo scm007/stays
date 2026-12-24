@@ -47,6 +47,29 @@ def test_captured_lisbon_room_variants_and_exact_prices_survive():
     assert detail.rooms[0].rates[1].cancellation.free_until == date(2026, 11, 7)
 
 
+@pytest.mark.parametrize(("name", "rates"), [("lisbon_detail_audit.json", 10), ("detail_response_sample.json", 103)])
+def test_each_rate_keeps_both_amounts_of_its_pair(name, rates):
+    """Google shows a rate as a pair, before and with taxes and fees: every captured rate has both, the second larger."""
+    raw = _load(name)
+    entry = _find_hotel_entries(raw)[0]
+    seen = [rate for room in parse_detail_response(raw).rooms for rate in room.rates]
+    assert len(seen) == rates
+    for rate in seen:
+        pair = safe_get(entry, *rate.source_path)[5]
+        assert (rate.total_price, rate.total_with_taxes) == (Decimal(str(pair[2])), Decimal(str(pair[3])))
+        assert rate.total_with_taxes > rate.total_price
+        assert [f"${round(x)}" for x in (rate.total_price, rate.total_with_taxes)] == pair[:2]
+
+
+@pytest.mark.parametrize("second", [None, "x", -1, True])
+def test_an_amount_google_does_not_give_is_null(second):
+    raw = _load()
+    rate = _find_hotel_entries(raw)[0][6][2][2][0][7][0][2][0]
+    rate[5][3] = second
+    first = parse_detail_response(raw).rooms[0].rates[0]
+    assert first.total_price == Decimal("427.26") and first.total_with_taxes is None
+
+
 def test_all_captured_nyc_offers_retained_with_real_room_labels():
     detail = parse_detail_response(_load("detail_response_sample.json"))
     assert len(detail.rooms) == 82

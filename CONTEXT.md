@@ -60,7 +60,8 @@ independently confirmed; no booking or cancellation occurred.
   included benefits, payment terms and total payable cost still need verification.
 - Date/currency mismatches are preserved as evidence rather than silently corrected.
   Consumers must require match flags to be true for date/currency-sensitive use.
-- `total_price` is an observed stay amount, not a certified tax/fee-inclusive total.
+- `total_price` is an observed stay amount, before taxes and fees; `total_with_taxes` is the second amount of the same
+  pair, with them (113 of 113 captured rates have both, the second always larger).
 - Cancellation cutoff timezone is unknown; inferred dates cannot authorize cancellation.
 - Review snippets are not a verified recent Booking.com review feed. SPA is a broad
   source amenity and does not establish hot-tub, sauna or steam-room availability.
