@@ -61,7 +61,8 @@
           "price_exact": null,
           "provider": "Booking.com",
           "source_path": null,
-          "total_price": null
+          "total_price": null,
+          "total_with_taxes": null
         }
       ],
       "source_path": null

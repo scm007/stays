@@ -61,6 +61,7 @@ deprecated and ignored; it no longer changes the detail request.
 | `provider_summaries` | Supplier-level display quotes returned by an alternate response format. `nightly_price_labels` and `total_price_labels` preserve the original strings; they do not establish room identity, exact amounts or tax semantics. |
 | `rates[].price_exact`, `total_price` | Decimal strings preserving the source amount rather than rounded display prices. The stay total is read from its own source field, not calculated by multiplying nights. |
 | `price_basis` | Whether `price` represents a nightly price, a total-stay price, or an unknown basis. Do not sort mixed bases together. |
+| `rates[].total_with_taxes` | The second amount of the pair Google gives for a rate: the stay with taxes and fees, as a decimal string. `total_price` is the first, before them. Null when Google gives no second amount. |
 | `includes_taxes_and_fees`, `breakfast_included` | Nullable facts. Null means unverified; it must not be converted to false or treated as an all-in total. |
 | `cancellation` | The individual offer's observed policy. Year inference is flagged; raw deadline time text is retained. An unknown timezone prevents deriving a precise cancellation instant. |
 | `deeplink_url` | The offer-specific link when present. It can expire and is not a reservation or availability guarantee. |

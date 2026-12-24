@@ -109,6 +109,7 @@
                 "price": 185,
                 "price_exact": null,
                 "total_price": null,
+                "total_with_taxes": null,
                 "price_basis": "unknown",
                 "currency": "USD",
                 "currency_source": "unknown",

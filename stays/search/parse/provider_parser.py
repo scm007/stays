@@ -31,7 +31,9 @@ __all__ = ["_parse_provider_rate", "_parse_provider_rooms", "_parse_cancellation
 _PROVIDER_ROOMS_INDEX = 7
 _NIGHTLY_PRICE_INDEX = 4
 _TOTAL_PRICE_INDEX = 5
+# A price is the pair Google shows, before and with taxes and fees: two labels, two exact amounts, two rounded ones.
 _EXACT_AMOUNT_INDEX = 2
+_WITH_TAXES_INDEX = 3
 _DISPLAY_AMOUNT_INDEX = 4
 
 
@@ -137,6 +139,7 @@ def _parse_provider_rooms(
                 continue
             nightly = _amount(safe_get(rate_raw, _NIGHTLY_PRICE_INDEX, _EXACT_AMOUNT_INDEX))
             total = _amount(safe_get(rate_raw, _TOTAL_PRICE_INDEX, _EXACT_AMOUNT_INDEX))
+            with_taxes = _amount(safe_get(rate_raw, _TOTAL_PRICE_INDEX, _WITH_TAXES_INDEX))
             price = nightly
             basis: Literal["per_night", "total_stay", "unknown"] = "per_night"
             if price is None:
@@ -152,6 +155,7 @@ def _parse_provider_rooms(
                     price=price,
                     price_exact=Decimal(str(exact)) if exact is not None else None,
                     total_price=Decimal(str(total)) if total is not None else None,
+                    total_with_taxes=Decimal(str(with_taxes)) if with_taxes is not None else None,
                     price_basis=basis,
                     currency=currency,
                     currency_source=currency_source,

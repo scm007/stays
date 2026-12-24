@@ -81,6 +81,7 @@ def _serialize_rate_plan(rate: RatePlan) -> dict[str, Any]:
         "price": rate.price,
         "price_exact": str(rate.price_exact) if rate.price_exact is not None else None,
         "total_price": str(rate.total_price) if rate.total_price is not None else None,
+        "total_with_taxes": str(rate.total_with_taxes) if rate.total_with_taxes is not None else None,
         "price_basis": rate.price_basis,
         "currency": rate.currency,
         "currency_source": rate.currency_source,
